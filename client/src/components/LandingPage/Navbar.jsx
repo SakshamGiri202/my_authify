@@ -1,5 +1,5 @@
 
-export function Navbar() {
+export function Navbar({ onLaunchClick, user }) {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center h-16 px-6 lg:px-12 max-w-7xl mx-auto bg-[#fbf8fc]/85 backdrop-blur-md border-b border-[#e4e1e6]">
       <a
@@ -49,13 +49,14 @@ export function Navbar() {
           </span>
           <span>GitHub</span>
         </a>
-        <a
-          href="#demo"
-          className="px-4 py-2 rounded-lg bg-[#2563eb] hover:bg-[#004ac6] text-white font-display font-semibold text-xs tracking-wide shadow-md shadow-[#2563eb]/25 transition-all flex items-center gap-1.5"
+        <button
+          type="button"
+          onClick={onLaunchClick}
+          className="shimmer-btn px-4 py-2 rounded-lg bg-[#2563eb] hover:bg-[#004ac6] text-white font-display font-semibold text-xs tracking-wide shadow-md shadow-[#2563eb]/25 transition-all flex items-center gap-1.5"
         >
-          <span>Launch App</span>
+          <span>{user ? "Open Console" : "Launch App"}</span>
           <span className="material-symbols-outlined text-sm">arrow_forward</span>
-        </a>
+        </button>
       </div>
     </nav>
   );

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-export function CtaBanner() {
+export function CtaBanner({ onGetStartedClick }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
@@ -22,22 +22,22 @@ export function CtaBanner() {
             applications with MyAuthify.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#demo"
+            <button
+              type="button"
+              onClick={onGetStartedClick}
               className="shimmer-btn px-6 py-3 rounded-lg bg-[#2563eb] hover:bg-[#004ac6] text-white font-display font-bold text-xs sm:text-sm shadow-lg shadow-[#2563eb]/25 flex items-center gap-2 transition-all hover:scale-105 active:scale-95"
             >
               <span>Get Started Now</span>
               <span className="material-symbols-outlined text-base">rocket_launch</span>
-            </a>
+            </button>
             <div className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-[#c3c6d7] text-xs font-mono text-[#1b1b1e] hover:border-[#2563eb]/50 transition-colors shadow-sm">
               <span className="text-[#2563eb] font-semibold">$</span>
               <span className="select-all">npm install @myauthify/react</span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className={`material-symbols-outlined text-sm ml-1 transition-colors active:scale-90 ${
-                  copied ? "text-[#007d55]" : "text-[#737686] hover:text-[#2563eb]"
-                }`}
+                className={`material-symbols-outlined text-sm ml-1 transition-colors active:scale-90 ${copied ? "text-[#007d55]" : "text-[#737686] hover:text-[#2563eb]"
+                  }`}
                 title="Copy Command"
               >
                 {copied ? "check" : "content_copy"}

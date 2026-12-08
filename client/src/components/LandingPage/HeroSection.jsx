@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-export function HeroSection() {
+export function HeroSection({ onGetStartedClick }) {
   const [copied, setCopied] = useState(false);
 
   const copyInstallCmd = () => {
@@ -37,37 +37,38 @@ export function HeroSection() {
 
       <div className="flex flex-col items-center gap-4 pt-2 w-full">
         <div className="flex flex-wrap items-center justify-center gap-3.5">
-          <a
-            className="px-6 py-3 rounded-lg bg-[#2563eb] hover:bg-[#004ac6] text-white font-display font-semibold text-sm shadow-lg shadow-[#2563eb]/25 transition-all flex items-center gap-2"
-            href="#demo"
-          >
-            <span>Try Live Sandbox</span>
-            <span className="material-symbols-outlined text-base">arrow_forward</span>
-          </a>
-          <a
-            className="px-6 py-3 rounded-lg bg-white text-[#1b1b1e] hover:bg-[#f6f2f7] border border-[#c3c6d7] font-display font-medium text-sm transition-all flex items-center gap-2 shadow-sm"
-            href="#sdk"
-          >
-            <span className="material-symbols-outlined text-base text-[#2563eb]">menu_book</span>
-            <span>Read SDK Docs</span>
-          </a>
-        </div>
-
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#f0edf1] border border-[#c3c6d7] text-xs font-mono text-[#1b1b1e]">
-          <span className="text-[#2563eb] font-semibold">$</span>
-          <span className="select-all">npm i @myauthify/core</span>
           <button
             type="button"
-            onClick={copyInstallCmd}
-            className={`material-symbols-outlined text-sm ml-1.5 transition-colors ${
-              copied ? "text-[#007d55]" : "text-[#434655] hover:text-[#2563eb]"
-            }`}
-            title="Copy command"
+            onClick={onGetStartedClick}
+            className="shimmer-btn px-6 py-3 rounded-lg bg-[#2563eb] hover:bg-[#004ac6] text-white font-display font-semibold text-sm shadow-lg shadow-[#2563eb]/25 transition-all flex items-center gap-2"
           >
-            {copied ? "check" : "content_copy"}
+            <span>Get Started Free</span>
+            <span className="material-symbols-outlined text-base">arrow_forward</span>
           </button>
-        </div>
+          
+        <a
+          className="px-6 py-3 rounded-lg bg-white text-[#1b1b1e] hover:bg-[#f6f2f7] border border-[#c3c6d7] font-display font-medium text-sm transition-all flex items-center gap-2 shadow-sm"
+          href="#sdk"
+        >
+          <span className="material-symbols-outlined text-base text-[#2563eb]">menu_book</span>
+          <span>Read SDK Docs</span>
+        </a>
+      </div>
+
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#f0edf1] border border-[#c3c6d7] text-xs font-mono text-[#1b1b1e]">
+        <span className="text-[#2563eb] font-semibold">$</span>
+        <span className="select-all">npm i @myauthify/core</span>
+        <button
+          type="button"
+          onClick={copyInstallCmd}
+          className={`material-symbols-outlined text-sm ml-1.5 transition-colors ${copied ? "text-[#007d55]" : "text-[#434655] hover:text-[#2563eb]"
+            }`}
+          title="Copy command"
+        >
+          {copied ? "check" : "content_copy"}
+        </button>
       </div>
     </div>
+    </div >
   );
 }
