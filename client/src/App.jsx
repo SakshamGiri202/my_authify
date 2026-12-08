@@ -13,6 +13,7 @@ import {
 } from './components/LandingPage/index.js'
 import { LoginPage } from "./components/AuthPage/LoginPage.jsx";
 import { CreateProjectOnboarding } from "./components/CreateProjectOnboarding.jsx";
+import { Dashboard } from "./components/dashboard/Dashboard.jsx";
 
 function App() {
   const [view, setView] = useState("landing");
@@ -27,7 +28,7 @@ function App() {
     } else if (projects.length === 0) {
       setView("onboarding");
     } else {
-      setView("dashboard");
+      setView("Dashboard");
     }
   };
 
@@ -38,7 +39,7 @@ function App() {
     if (projects.length === 0) {
       setView("onboarding");
     } else {
-      setView("dashboard");
+      setView("Dashboard");
     }
   };
 
@@ -46,7 +47,7 @@ function App() {
   const handleProjectCreated = (newProject) => {
     setProjects((prev) => [...prev, newProject]);
     setActiveProject(newProject);
-    setView("dashboard");
+    setView("Dashboard");
   };
 
   const handleSignOut = () => {
@@ -70,57 +71,23 @@ function App() {
       <CreateProjectOnboarding
         user={user}
         onProjectCreated={handleProjectCreated}
-        onCancel={projects.length > 0 ? () => setView("dashboard") : null}
+        onCancel={projects.length > 0 ? () => setView("Dashboard") : null}
       />
     );
   }
 
   // 3. Protected Dashboard View
-  if (view === "dashboard" && user) {
+ if (view === "Dashboard" && user) {
     return (
-      <div className="min-h-screen bg-[#fbf8fc] text-[#1b1b1e]">
-        <header className="h-16 px-6 lg:px-12 border-b border-[#e4e1e6] bg-white flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <span className="font-display font-extrabold text-lg text-[#2563eb]">
-              MyAuthify
-            </span>
-            {activeProject && (
-              <div className="flex items-center gap-2 px-3 py-1 rounded-lg bg-[#f0edf1] border border-[#c3c6d7] text-xs font-mono">
-                <span className="font-semibold text-[#1b1b1e]">{activeProject.name}</span>
-                <span className="text-[#737686]">({activeProject.framework} · {activeProject.adapter})</span>
-              </div>
-            )}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setView("onboarding")}
-              className="px-3 py-1.5 rounded-lg bg-[#dbe1ff]/60 border border-[#b4c5ff] text-[#2563eb] text-xs font-semibold hover:bg-[#dbe1ff] cursor-pointer"
-            >
-              + New Project
-            </button>
-            <button
-              type="button"
-              onClick={() => setView("landing")}
-              className="px-3 py-1.5 rounded-lg border border-[#c3c6d7] text-xs font-medium hover:bg-[#f6f2f7] cursor-pointer"
-            >
-              Home
-            </button>
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="px-3 py-1.5 rounded-lg bg-[#ffdad6] text-[#93000a] text-xs font-semibold hover:bg-[#ba1a1a]/15 cursor-pointer"
-            >
-              Sign Out
-            </button>
-          </div>
-        </header>
-
-        <main className="max-w-7xl mx-auto px-6 lg:px-12 pb-20">
-          <DeveloperConsole />
-        </main>
-      </div>
+      <Dashboard
+        user={user}
+        projects={projects}
+        activeProject={activeProject}
+        onSelectProject={setActiveProject}
+        onNewProject={() => setView("onboarding")}
+        onBackHome={() => setView("landing")}
+        onSignOut={handleSignOut}
+      />
     );
   }
 
